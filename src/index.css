@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-noc-canvas: var(--noc-canvas);
+  --color-noc-surface: var(--noc-surface);
+  --color-noc-elevated: var(--noc-elevated);
+  --color-noc-titlebar: var(--noc-titlebar);
+  --color-noc-border: var(--noc-border);
+  --color-noc-accent: var(--noc-accent);
+  --color-noc-accent-hover: var(--noc-accent-hover);
+  --color-noc-accent-text: var(--noc-accent-text);
+}
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --noc-canvas: #0B1120;
+    --noc-surface: #111827;
+    --noc-elevated: #1E293B;
+    --noc-titlebar: #0F172A;
+    --noc-border: #263349;
+    --noc-accent: #38BDF8;
+    --noc-accent-hover: #7DD3FC;
+    --noc-accent-text: #020617;
+    --noc-grid-rgba: rgba(56, 189, 248, 0.12);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--noc-canvas);
+    color: #E2E8F0;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Grilla técnica sutil del lienzo de topología sincronizada con el tema activo */
+.noc-canvas-grid {
+  background-color: var(--noc-canvas);
+  background-image:
+    linear-gradient(to right, var(--noc-grid-rgba) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--noc-grid-rgba) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Scrollbar técnica discreta */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--noc-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--noc-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--noc-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

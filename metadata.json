@@ -1,0 +1,6 @@
+{
+  "name": "NetLab Studio",
+  "description": "Laboratorio interactivo de simulación de redes L2/L3 con soporte para VLANs, tablas MAC, enrutamiento estático, NAT, DHCP/DNS, consola CLI, misiones guiadas, modo libre y desafíos con presupuesto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
